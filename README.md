@@ -23,6 +23,79 @@
 
 ## Setup
 
+There are two ways to install it. Both need 64-bit Windows.
+
+| | Best for | Needs |
+|---|---|---|
+| [**Option 1: `todo.exe`**](#option-1-install-todoexe) | using the app | nothing else |
+| [**Option 2: from source**](#option-2-build-from-source) | changing the code | Git and Go |
+
+### Option 1: install `todo.exe`
+
+**1. Download it.** Paste this into a normal PowerShell window, **not** as administrator:
+
+```powershell
+$dir = "$env:LOCALAPPDATA\Programs\todo"
+New-Item -ItemType Directory -Force $dir | Out-Null
+Invoke-WebRequest "https://github.com/SAUNAK-RAMIYA-SEBASAN/terminal-todo/releases/latest/download/todo.exe" -OutFile "$dir\todo.exe"
+```
+
+**2. Add it to your PATH.** This makes `todo` work from every folder and drive. In the same window, run:
+
+```powershell
+$path = [Environment]::GetEnvironmentVariable("Path", "User")
+if (($path -split ";") -notcontains $dir) {
+  [Environment]::SetEnvironmentVariable("Path", "$path;$dir", "User")
+}
+```
+
+**3. Run it.** Open a **new** terminal in any folder and type:
+
+```powershell
+todo
+```
+
+<details>
+<summary><b>Prefer to do it by hand?</b></summary>
+
+<br>
+
+1. Download `todo.exe` from the [latest release](https://github.com/SAUNAK-RAMIYA-SEBASAN/terminal-todo/releases/latest).
+2. Move it to a folder where it can stay, such as `C:\Tools\todo`.
+3. Press the Windows key, search for **environment variables**, and open **Edit environment variables for your account**.
+4. Under **User variables**, select **Path** and click **Edit**.
+5. Click **New**, enter the folder from step 2 (not the file), and click **OK** in both windows.
+6. Open a **new** terminal and type `todo`.
+
+Windows may show a SmartScreen warning because the app isn't code-signed. To continue, click **More info**, then **Run anyway**.
+
+</details>
+
+<details>
+<summary><b>Update or uninstall</b> (option 1)</summary>
+
+<br>
+
+These commands are for the PowerShell install. If you installed it by hand, replace or delete your own copy of `todo.exe` instead.
+
+**Update:** close the app, then run:
+
+```powershell
+Invoke-WebRequest "https://github.com/SAUNAK-RAMIYA-SEBASAN/terminal-todo/releases/latest/download/todo.exe" -OutFile "$env:LOCALAPPDATA\Programs\todo\todo.exe"
+```
+
+**Uninstall** (your tasks are kept):
+
+```powershell
+Remove-Item "$env:LOCALAPPDATA\Programs\todo" -Recurse
+```
+
+You can also remove that folder from your PATH.
+
+</details>
+
+### Option 2: build from source
+
 > [!IMPORTANT]
 > **Install Git before installing anything with Scoop.** Scoop needs it to update itself and its app lists, and you need it to clone this project. Check with `git --version`. If that fails, run `winget install --id Git.Git -e` or download it from [git-scm.com](https://git-scm.com), then open a new terminal.
 
@@ -81,7 +154,7 @@ If `todo` is not found, add `$HOME\go\bin` to your PATH and open a new terminal.
 </details>
 
 <details>
-<summary><b>Update or uninstall</b></summary>
+<summary><b>Update or uninstall</b> (option 2)</summary>
 
 <br>
 
