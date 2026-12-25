@@ -8,6 +8,7 @@
 ![Bubble Tea](https://img.shields.io/badge/Bubble_Tea-v2-E05CFF?style=for-the-badge&labelColor=0E0B1A)
 ![Lip Gloss](https://img.shields.io/badge/Lip_Gloss-v2-7D56F4?style=for-the-badge&labelColor=0E0B1A)
 ![Windows](https://img.shields.io/badge/Platform-Windows-5CF2FF?style=for-the-badge&labelColor=0E0B1A)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3DDC97?style=for-the-badge&labelColor=0E0B1A)](LICENSE)
 
 [Setup](#setup) • [Keys](#keys) • [Data safety](#data-safety-acid) • [How the code works](#how-the-code-works)
 
@@ -55,7 +56,7 @@ go version
 ### 3. Clone this project
 
 ```powershell
-git clone YOUR_REPO_LINK terminal-todo
+git clone https://github.com/SAUNAK-RAMIYA-SEBASAN/terminal-todo.git
 cd terminal-todo
 ```
 
@@ -186,3 +187,7 @@ They cover every feature, many window sizes, random key presses, failed saves, a
 - One paste can add up to 1,000 tasks or 1 MB of text.
 - A crash or power cut right after a change can lose that last change.
 - Needs a window at least 38 columns wide.
+
+## License
+
+[MIT](LICENSE)
