@@ -1,0 +1,13 @@
+# Built programs
+*.exe
+
+# Test and profiling output
+*.test
+*.out
+*.prof
+
+# Editor and system files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
